@@ -819,7 +819,7 @@ footer .wrap.foot{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32p
   --shadow-soft:0 12px 34px rgba(36,18,79,.075);
   --shadow-card:0 22px 54px rgba(36,18,79,.11);
 }
-body{background:#F5F2FC}
+body{background:var(--bg)}
 .nav{background:rgba(248,246,253,.9);border-bottom:1px solid rgba(106,69,224,.10)}
 .nav .wrap{min-height:76px}
 .links{gap:22px}
@@ -961,3 +961,70 @@ footer .wrap.foot{padding-block:54px 30px}
   .btn,.depth,.plan,.addon,.lcard{transition:none!important}
   .depth:hover,.plan:hover,.addon:hover,.lcard:hover{transform:none}
 }
+
+/* Dark theme · deep violet surfaces with mint highlights */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#151126;--surface:#211B35;--ink:#F4F0FF;--sub:#C0B6D9;--muted:#9488B3;
+ --violet:#9A7BFF;--violet-ink:#170F2B;--mint:#55D99A;--mint-deep:#65DDA5;
+ --lav:#302747;--line:#3B3154;--deep:#100B20;--deep-2:#30205E;--deep-ink:#F5F0FF;--deep-sub:#C7BCE5;
+ --glow-a:#33265A;--glow-b:#173C35;--shadow:rgba(0,0,0,.28);--bad-bg:#492630;--bad-ink:#FFB8C1;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .nav,
+:root[data-theme="dark"] footer{background:var(--bg)}
+:root[data-theme="dark"] .nav{background:rgba(21,17,38,.9);border-color:var(--line)}
+:root[data-theme="dark"] .ask,
+:root[data-theme="dark"] .scene-list button[aria-selected="true"],
+:root[data-theme="dark"] .plan,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .lcard,
+:root[data-theme="dark"] .teaser,
+:root[data-theme="dark"] .showcase,
+:root[data-theme="dark"] .ex,
+:root[data-theme="dark"] .feature-light,
+:root[data-theme="dark"] .empty{background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .ask-input,
+:root[data-theme="dark"] .chip,
+:root[data-theme="dark"] .links a,
+:root[data-theme="dark"] .nav-cta .btn-ghost,
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{background:#2B2341;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .seg{background:#302747}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:#473A64;color:#fff}
+:root[data-theme="dark"] .stat.plan-stat,
+:root[data-theme="dark"] .plan.hl,
+:root[data-theme="dark"] .feature-dark,
+:root[data-theme="dark"] .enterprise{background:linear-gradient(145deg,#30205E,#1D1633 80%);color:#F5F0FF}
+:root[data-theme="dark"] .stat.plan-stat h2,
+:root[data-theme="dark"] .stat.plan-stat .meta,
+:root[data-theme="dark"] .plan.hl li{color:#C7BCE5}
+:root[data-theme="dark"] .btn-ghost{color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .dtag{background:#382D54;color:#CDBEFF}
+:root[data-theme="dark"] .badge.ok{background:#24583F;color:#C7FFE0}
+:root[data-theme="dark"] .tabs{border-color:var(--line)}
+:root[data-theme="dark"] .tabs button{color:var(--sub)}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--violet)}
+:root[data-theme="dark"] .tabs button .count{background:#382D54;color:#D6CCF3}
+:root[data-theme="dark"] .lcard:hover{border-color:var(--violet)}
+:root[data-theme="dark"] .opt{border-color:var(--line);background:#241D38}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background:#211B35;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:var(--muted)}
+:root[data-theme="dark"] table.hist th,
+:root[data-theme="dark"] table.hist td{border-color:var(--line)}
+:root[data-theme="dark"] .links a:hover{color:#fff}
+:root[data-theme="dark"] .mnav{background:#211B35;border-color:var(--line)}
+:root[data-theme="dark"] .modal{background:rgba(4,2,12,.78)}
+:root[data-theme="dark"] .modal .box{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .ask .ask-input{background:#1B162B}
+:root[data-theme="dark"] footer{border-color:var(--line)}
+:root[data-theme="dark"] .foot-col a{color:var(--sub)}
+:root[data-theme="dark"] .empty{border-color:#4B3F66}
+:root[data-theme="dark"] .profile-hero,
+:root[data-theme="dark"] .settings-card{background:var(--surface);border-color:var(--line)}
+:root[data-theme="dark"] .settings-icon{background:#382D54;color:#CDBEFF}
+:root[data-theme="dark"] .settings-nav a[aria-current="page"]{background:#382D54;color:#fff}
+:root[data-theme="dark"] .theme-choice[aria-pressed="true"]{background:#453768;border-color:var(--violet)}
