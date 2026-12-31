@@ -1,0 +1,19 @@
+(function(){
+const V=window.Viddora,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PREF_KEY='viddora-settings-v1',THEME_KEY='viddora-theme',defaults={theme:'system',reduceMotion:false,compactCards:false};
+const read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}}catch(e){return {...defaults}}};
+let prefs=read(),account=V.Store.get();
+const save=()=>{try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}};
+const systemDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+function appearance(){const actual=prefs.theme==='system'?(systemDark()?'dark':'light'):prefs.theme;V.applyTheme(actual);try{localStorage.setItem(THEME_KEY,actual)}catch(e){}document.documentElement.classList.toggle('reduce-motion',prefs.reduceMotion);document.documentElement.classList.toggle('compact-cards',prefs.compactCards);$$('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===prefs.theme)));$('#reduceMotion').checked=prefs.reduceMotion;$('#compactCards').checked=prefs.compactCards;}
+function profile(){account=V.Store.get();if(!account){$('#profileName').textContent='Demo account';$('#profileEmail').textContent='Sign in to edit your profile';$('#displayName').value='';$('#emailAddress').value='';$('#profileAvatar').textContent='?';}else{$('#profileName').textContent=account.name||'Learner';$('#profileEmail').textContent=account.email||'';$('#displayName').value=account.name||'';$('#emailAddress').value=account.email||'';$('#profileAvatar').textContent=(account.name||'?').trim().charAt(0).toUpperCase();$$('[data-depth]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.depth===(account.depth||'Intuitive'))));V.paintNav();}}
+$('#profileForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#displayName').value.trim(),email=$('#emailAddress').value.trim(),a=V.Store.get();if(!name||!email||!$('#emailAddress').checkValidity()){V.toast('Add a valid name and email first.');return;}if(!a){V.toast('Open the example account from your dashboard first.');return;}a.name=name;a.email=email;V.Store.set(a);profile();V.toast('Profile saved. Looking sharp!');});
+$$('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{prefs.theme=b.dataset.themeChoice;save();appearance();V.toast(prefs.theme==='system'?'Following your device theme.':prefs.theme==='dark'?'Dark mode activated.':'Light mode activated.');}));
+$('#reduceMotion').addEventListener('change',e=>{prefs.reduceMotion=e.target.checked;save();appearance();});
+$('#compactCards').addEventListener('change',e=>{prefs.compactCards=e.target.checked;save();appearance();});
+$$('[data-depth]').forEach(b=>b.addEventListener('click',()=>{const a=V.Store.get();if(!a){V.toast('Open your demo account to save learning preferences.');return;}a.depth=b.dataset.depth;V.Store.set(a);$$('[data-depth]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));V.toast('Default lesson depth updated.');}));
+$('#exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),profile:V.Store.get(),preferences:prefs},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='viddora-account-data.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);V.toast('Your data export is ready.');});
+$('#resetAccount').addEventListener('click',()=>{if(!confirm('Reset the demo account stored in this browser? Your local lessons and credits will be removed.'))return;V.Store.clear();V.paintNav();V.toast('Local demo account reset.');profile();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(prefs.theme==='system')appearance();});
+profile();appearance();
+})();
