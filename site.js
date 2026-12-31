@@ -11,6 +11,11 @@ function applyTheme(value){
 let savedTheme='light';
 try{savedTheme=localStorage.getItem(THEME_KEY)||'light';}catch(e){}
 applyTheme(savedTheme);
+let sitePrefs={};try{sitePrefs=JSON.parse(localStorage.getItem('viddora-settings-v1')||'{}')}catch(e){}
+if(sitePrefs.theme==='system')applyTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.classList.toggle('reduce-motion',!!sitePrefs.reduceMotion);
+document.documentElement.classList.toggle('compact-cards',!!sitePrefs.compactCards);
+if(sitePrefs.theme==='system')matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>applyTheme(e.matches?'dark':'light'));
 
 const KEY='viddora-demo-v1';
 let mem=null;
@@ -147,7 +152,8 @@ function guessKind(q){q=q.toLowerCase();return /sky|blue|light/.test(q)?'sky':/t
 /* ---------- ask box (home + how it works) ---------- */
 const form=$('#ask');
 if(form){
-  const seg=$('#depthSeg');let depth='Intuitive',len=2;
+  const seg=$('#depthSeg');let depth=(Store.get()&&Store.get().depth)||'Intuitive',len=2;
+  if(seg)$('button',seg).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===depth)));
   seg&&seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;depth=b.dataset.v;$$('button',seg).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
   const lseg=$('#lenSeg');
   lseg&&lseg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;len=+b.dataset.v;$$('button',lseg).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
