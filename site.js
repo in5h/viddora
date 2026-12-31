@@ -1,5 +1,17 @@
 /* viddora — shared page logic (demo data is stored only in this browser) */
 (function(){
+/* Theme preference is stored locally in this browser. */
+const THEME_KEY='viddora-theme';
+function applyTheme(value){
+  const theme=value==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+  return theme;
+}
+let savedTheme='light';
+try{savedTheme=localStorage.getItem(THEME_KEY)||'light';}catch(e){}
+applyTheme(savedTheme);
+
 const KEY='viddora-demo-v1';
 let mem=null;
 const Store={
@@ -7,9 +19,8 @@ const Store={
   set(v){mem=v;try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}},
   clear(){mem=null;try{localStorage.removeItem(KEY);}catch(e){}}
 };
-window.Viddora={Store};
-/* light theme only: clear the old dark-mode choice saved by an earlier version */
-try{localStorage.removeItem('viddora-theme');}catch(e){}document.documentElement.removeAttribute('data-theme');
+window.Viddora={Store,applyTheme};
+
 /* no blinking text cursor in page text: if a click (or caret browsing) drops one outside a typing field, clear it */
 const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&s.rangeCount&&!editable(document.activeElement)){const n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);if(!editable(el))s.removeAllRanges();}});
