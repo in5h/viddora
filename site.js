@@ -1,5 +1,22 @@
 /* viddora — shared page logic (demo data is stored only in this browser) */
 (function(){
+/* Theme preference is stored locally in this browser. */
+const THEME_KEY='viddora-theme';
+function applyTheme(value){
+  const theme=value==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+  return theme;
+}
+let savedTheme='light';
+try{savedTheme=localStorage.getItem(THEME_KEY)||'light';}catch(e){}
+applyTheme(savedTheme);
+let sitePrefs={};try{sitePrefs=JSON.parse(localStorage.getItem('viddora-settings-v1')||'{}')}catch(e){}
+if(sitePrefs.theme==='system')applyTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.classList.toggle('reduce-motion',!!sitePrefs.reduceMotion);
+document.documentElement.classList.toggle('compact-cards',!!sitePrefs.compactCards);
+if(sitePrefs.theme==='system')matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>applyTheme(e.matches?'dark':'light'));
+
 const KEY='viddora-demo-v1';
 let mem=null;
 const Store={
@@ -7,9 +24,8 @@ const Store={
   set(v){mem=v;try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}},
   clear(){mem=null;try{localStorage.removeItem(KEY);}catch(e){}}
 };
-window.Viddora={Store};
-/* light theme only: clear the old dark-mode choice saved by an earlier version */
-try{localStorage.removeItem('viddora-theme');}catch(e){}document.documentElement.removeAttribute('data-theme');
+window.Viddora={Store,applyTheme};
+
 /* no blinking text cursor in page text: if a click (or caret browsing) drops one outside a typing field, clear it */
 const editable=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&s.rangeCount&&!editable(document.activeElement)){const n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);if(!editable(el))s.removeAllRanges();}});
@@ -136,7 +152,8 @@ function guessKind(q){q=q.toLowerCase();return /sky|blue|light/.test(q)?'sky':/t
 /* ---------- ask box (home + how it works) ---------- */
 const form=$('#ask');
 if(form){
-  const seg=$('#depthSeg');let depth='Intuitive',len=2;
+  const seg=$('#depthSeg');let depth=(Store.get()&&Store.get().depth)||'Intuitive',len=2;
+  if(seg)$('button',seg).forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===depth)));
   seg&&seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;depth=b.dataset.v;$$('button',seg).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
   const lseg=$('#lenSeg');
   lseg&&lseg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;len=+b.dataset.v;$$('button',lseg).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
