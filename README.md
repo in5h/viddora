@@ -2,9 +2,9 @@
 
 Static multi-page frontend for viddora ("Ask anything. Watch it click.").
 
-Pages: Home, How it works, Pricing, FAQs, Sign in, Sign up, Dashboard (lessons, credit history, plan and billing).
+Pages: Home, How it works, Pricing, FAQs, Sign in, Sign up, Dashboard, and Settings (profile, appearance, learning preferences, and local data export).
 The 3D logo is rendered with three.js (loaded from jsDelivr). Accounts, credits and lessons are a
-front-end demo stored in the browser's localStorage; there is no backend yet.
+front-end demo stored in the browser's localStorage; there is no backend yet. Theme, motion and dashboard display preferences are also stored locally. Dark, light and system appearance modes are supported.
 
 ## Deploy
 Vercel: import this repo, framework preset "Other", no build command, output directory = root.
